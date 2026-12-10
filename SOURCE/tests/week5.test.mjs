@@ -9,7 +9,7 @@ test('week 5: password login, recovery request, profile, cloud coach saving and 
   await navigate('password-login');fill('email','a@example.test');fill('password','wrong');submit();await wait(80);assert.match(q('#auth-message').textContent,/درست نیست/);
   fill('password','A-long-test-pass-123!');submit();await wait(200);await navigate('dashboard');assert.ok(q('#profile-form'));
   q('[name=displayName]').value='نام تازه';q('#profile-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait(60);
-  assert.equal(state.profile.display_name,'نام تازه');assert.match(q('.profile-card').textContent,/نام تازه/);
+  assert.equal(state.profile.display_name,'نام تازه');assert.match(q('.account-menu').textContent,/نام تازه/);
   await navigate('studio/coach');q('#proto-idea').value='پازل اعداد';q('#proto-first-idea').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait(70);
   q('[data-proto=next]').click();await wait(600);assert.equal(state.learning.length,1);assert.equal(state.learning[0].step,1);
   assert.equal(w.localStorage.getItem('hplgame-prototype-v1'),null);
