@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createApp,wait} from './support/auth-fixture.mjs';
+
+test('week 7: idea to editable design, approval, version restore, cloud failure retry and account recovery',{timeout:20000},async t=>{
+  const {w,q,login,navigate,state,requests,click,errors}=await createApp(t,{onboarding:true});
+  w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:()=>()=>{}});
+  await login();
+  q('#game-idea').value='مار برای کودکان';q('#idea-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait(600);
+  assert.match(q('#design-genre').value,/آرکید/);assert.match(q('#design-audience').value,/کودکان/);
+  assert.equal(state.learning.length,1);const id=state.learning[0].id;
+  const submit=intent=>q('#game-design-form').dispatchEvent(new w.SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:q(`[name=intent][value=${intent}]`)}));
+  q('#design-goal').value=' ';submit('approve');assert.equal(q('#design-goal').getAttribute('aria-invalid'),'true');assert.equal(w.document.activeElement,q('#design-goal'));
+  q('#design-goal').value='سه سیب بگیر و با مانع برخورد نکن.';q('#design-title').value='مار سیب‌دوست';submit('approve');await wait(600);
+  assert.match(q('.design-approved').textContent,/تأیید کرده‌ای/);assert.equal(w.document.activeElement,q('#proto-message'));
+  assert.equal(state.learning[0].design.revisions.at(-1).status,'approved');
+  q('[data-proto=next]').click();await wait(600);assert.equal(state.learning[0].step,1);
+  await navigate('studio/design');assert.equal(q('#design-title').value,'مار سیب‌دوست');
+  q('#design-title').value='مار نسخه دوم';submit('save');await wait(600);
+  assert.equal(state.learning[0].design.revisions.length,3);assert.equal(state.learning[0].id,id);
+  assert.match(q('.design-history').textContent,/مار سیب‌دوست/);
+  q('[data-restore-design="2"]').click();await wait(600);assert.equal(q('#design-title').value,'مار سیب‌دوست');assert.equal(state.learning[0].design.revisions.length,4);
+  state.offline=true;q('#design-title').value='طرح در انتظار اتصال';submit('save');await wait(600);
+  assert.match(q('.proto-storage').textContent,/ذخیره انجام نشد/);assert.notEqual(state.learning[0].design.revisions.at(-1).spec.title,'طرح در انتظار اتصال');
+  state.offline=false;q('[data-proto=sync]').click();await wait(150);assert.equal(state.learning[0].design.revisions.at(-1).spec.title,'طرح در انتظار اتصال');
+  click('logout');await wait(100);await login();await navigate('studio/design');
+  assert.equal(q('#design-title').value,'طرح در انتظار اتصال');assert.equal(state.learning[0].step,1);
+  assert.ok(requests.some(request=>request.path.endsWith('/save_learning_project_v2')&&request.body.p_design.revisions.length>1));
+  assert.deepEqual(errors,[]);
+});
