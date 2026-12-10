@@ -9,7 +9,7 @@ export function createLearningStore({client, userId, onStatus = () => {}}) {
     versions.clear();
     return data.map(row => {
       versions.set(row.id, row.version);
-      return {id:row.id, idea:row.idea, step:row.step, won:row.won, messages:row.messages};
+      return {id:row.id, idea:row.idea, step:row.step, won:row.won, messages:row.messages, design:row.design};
     });
   }
   function enqueue(game) {
@@ -25,9 +25,9 @@ export function createLearningStore({client, userId, onStatus = () => {}}) {
           const [id, snapshot] = pending.entries().next().value;
           inFlight = true;
           status('saving', 'در حال ذخیره در حساب…');
-          const {data, error} = await client.rpc('save_learning_project', {
+          const {data, error} = await client.rpc('save_learning_project_v2', {
             p_id:id, p_idea:snapshot.idea, p_step:snapshot.step, p_won:snapshot.won,
-            p_messages:snapshot.messages, p_version:versions.get(id) || 0
+            p_messages:snapshot.messages, p_version:versions.get(id) || 0, p_design:snapshot.design || {}
           });
           inFlight = false;
           if (error) { if (!pending.has(id)) pending.set(id, snapshot); throw error; }
