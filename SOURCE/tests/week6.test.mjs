@@ -22,7 +22,7 @@ test('week 6 home: choose, edit, validate, save, resume, rename, switch curricul
   const {w,q,login,navigate,state,click,errors}=await createApp(t,{onboarding:true});
   w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:()=>()=>{}});
   const submit=selector=>q(selector).dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-  assert.equal(w.document.querySelectorAll('.side-nav a').length,4);
+  assert.equal(w.document.querySelectorAll('.side-nav a').length,2);
   assert.equal(q('.badge'),null);
   await navigate('learn');assert.equal(q('#auth-form'),null);
   q('[data-learning-path=numbers]').click();await wait(60);
