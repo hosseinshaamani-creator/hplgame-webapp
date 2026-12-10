@@ -7,10 +7,10 @@ test('signup groups: adult, guardian and supervised minor; meaningful SMTP error
  await navigate('signup');
  const kinds=Array.from(q('[name=accountKind]').options).map(o=>o.value);
  assert.deepEqual(kinds,['','minor','adult','guardian']);
- fill('fullName','هنرجوی تست');fill('email','guardian@example.test');fill('phone','09123456781');
- fill('password','A-long-test-pass-123!');fill('confirm','A-long-test-pass-123!');q('[name=terms]').checked=true;
+ fill('email','guardian@example.test');fill('phone','09123456781');submit();
+ fill('password','A-long-test-pass-123!');fill('confirm','A-long-test-pass-123!');submit();fill('fullName','هنرجوی تست');fill('nickname','هنرجو');submit();q('[name=terms]').checked=true;
  q('[name=accountKind]').value='minor';q('[name=accountKind]').dispatchEvent(new w.Event('change',{bubbles:true}));
- assert.equal(q('#guardian-fields').hidden,false);assert.equal(q('label[for=auth-email]').textContent,'ایمیل سرپرست');
+ assert.equal(q('#guardian-fields').hidden,false);assert.match(q('#signup-review').textContent,/متعلق به سرپرست/);
  submit();assert.match(q('#auth-error-guardianConsent').textContent,/سرپرست/);assert.equal(requests.some(r=>r.path.endsWith('/signup')),false);
  fill('guardianName','سرپرست تست');q('[name=guardianConsent]').checked=true;
  state.mailError=true;submit();await wait(80);assert.match(q('#auth-message').textContent,/سرویس ایمیل/);
