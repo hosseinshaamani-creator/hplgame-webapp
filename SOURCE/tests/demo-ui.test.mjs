@@ -15,7 +15,7 @@ test('static Pages shell connects auth modal, header, ideas, sidebar, tutor and 
  assert.match(q('.topbar').textContent,/هوپی تست/);assert.equal(q('[role=dialog]'),null);
  w.location.hash='#/';await wait(30);q('[data-example]').click();submit('#idea-form');await wait(40);assert.equal(w.location.hash,'#/studio/coach');assert.ok(q('#proto-canvas'));assert.match(q('[role=log]').textContent,/دوز/);
  q('[data-proto=question]').click();assert.match(q('[role=log]').textContent,/نوبت X و O/);
- q('.side-nav a[href="#/projects"]').click();await wait(60);assert.equal(w.location.hash,'#/studio/games');assert.ok(q('[data-open-game]'));q('[data-proto=new]').click();assert.ok(q('#proto-upgrade'));q('#proto-upgrade').click();assert.match(q('.topbar').textContent,/پرو آزمایشی/);
+ q('.account-menu a[href="#/projects"]').click();await wait(60);assert.equal(w.location.hash,'#/studio/games');assert.ok(q('[data-open-game]'));q('[data-proto=new]').click();assert.ok(q('#proto-upgrade'));q('#proto-upgrade').click();assert.match(q('.topbar').textContent,/پرو آزمایشی/);
  q('#proto-new-idea').value='مار';submit('#proto-new-game');await wait(50);assert.match(q('.proto-sandbox h2').textContent,/مار/);assert.equal(q('[role=dialog]'),null);
  q('#theme-toggle').click();assert.equal(w.document.documentElement.dataset.theme,'dark');assert.equal(w.localStorage.getItem('hplgame-theme'),'dark');
  q('.hopi-launch').click();await wait(40);assert.equal(w.location.hash,'#/studio/coach');assert.ok(q('#proto-canvas'));
