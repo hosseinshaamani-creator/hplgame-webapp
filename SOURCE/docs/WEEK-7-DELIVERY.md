@@ -45,6 +45,8 @@ npm run prepare:pages
 
 ## وضعیت انتشار
 
-Migration در پروژهٔ واقعی hplgame اجرا شد؛ SQL Editor نتیجهٔ موفق و بررسی جداگانهٔ `design_installed=true` و `rpc_installed=true` را نشان داد. انتشار سورس و بررسی workflowها در حال انجام است؛ نتیجهٔ نهایی پس از اتمام استقرار ثبت می‌شود.
+Migration در پروژهٔ واقعی hplgame اجرا شد؛ SQL Editor نتیجهٔ موفق و بررسی جداگانهٔ `design_installed=true` و `rpc_installed=true` را نشان داد. نسخهٔ `5f74883dea8c575b86db8b7ac6efe6009c5247ba` در شاخهٔ `main` منتشر شد. اجرای `Verify HPLGAME source` با شناسهٔ `48597329196` و `Build and publish HPLGAME` با شناسهٔ `48597329018` هر دو موفق شدند؛ مرحلهٔ استقرار Pages نیز موفق بود.
+
+صفحهٔ آنلاین پاسخ HTTP 200 داد و فایل‌های منتشرشده شامل RPC جدید و بازیابی نسخهٔ طرح تأیید شدند. صفحهٔ محافظت‌شده در مرورگر ورود درخواست کرد؛ بنابراین ذخیرهٔ طرح با حساب شخصی در سایت آنلاین در این نوبت تأیید نشده است. ذخیره، بازیابی، مالکیت و تعارض نسخه در تست یکپارچه و PostgreSQL بررسی شدند.
 
 نشانی محصول: https://hosseinshaamani-creator.github.io/hplgame-webapp/
