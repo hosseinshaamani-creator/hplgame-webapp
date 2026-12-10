@@ -32,7 +32,7 @@ export const redirectURL = () => location.origin+location.pathname;
 export async function getAccountData() {
   const db=await getClient();
   const {data:{user},error}=await db.auth.getUser(); if(error) throw error;if(!user||!user.email_confirmed_at)return null;
-  const results=await Promise.all([db.from('profiles').select('id,email,phone,display_name,full_name,role,onboarding_completed').eq('id',user.id).single(),db.from('projects').select('*').order('updated_at',{ascending:false}),db.from('progress').select('*')]);
+  const results=await Promise.all([db.from('profiles').select('id,email,phone,display_name,full_name,avatar_url,role,onboarding_completed').eq('id',user.id).single(),db.from('projects').select('*').order('updated_at',{ascending:false}),db.from('progress').select('*')]);
   for(const r of results)if(r.error)throw r.error;
   return {user,profile:results[0].data,projects:results[1].data,progress:Object.fromEntries(results[2].data.map(row=>[row.lesson_id,row]))};
 }
