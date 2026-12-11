@@ -48,6 +48,8 @@ npm run prepare:pages
 
 بیلد علاوه بر app، `sample-runtime.js` را به صورت classic IIFE بسته‌بندی و `sample-frame.html` را کپی می‌کند. سرور محلی برای فونت عمومی CORS دارد تا فونت در sandbox بدون same-origin بارگذاری شود. workflow موجود روی main تست و build را اجرا می‌کند و تنها پس از موفقیت، `SOURCE/dist` را روی Pages قرار می‌دهد. خروجی ریشه برای روش قدیمی انتشار نیز همگام می‌شود.
 
-نتیجهٔ نهایی آزمون و استقرار پس از تکمیل workflow در این بخش ثبت می‌شود.
+نسخهٔ `0b1df99edf33e45bf16a04794210ccc372ea73a6` روی `main` منتشر شد. هر دو اجرای `Verify HPLGAME source` با شناسهٔ `48786295541` و `Build and publish HPLGAME` با شناسهٔ `48786295440` موفق شدند؛ تست، build، آماده‌سازی artifact و deploy همگی موفق بودند.
+
+سایت اصلی، `sample-frame.html` و `sample-runtime.js` پاسخ HTTP 200 دادند. نسخهٔ فایل app برابر `05a39267849c` و CSS برابر `aee35d36dd84` بود. در Chrome آنلاین، پروژهٔ موجود حساب باز شد، تب «نمونهٔ قابل بازی» و پیام لزوم تأیید طرح بررسی شدند و کنسول خطایی نداشت. طرح شخصی کاربر برای تست تأیید یا ویرایش نشد؛ اجرای کامل بوم با طرح تأییدشده در محیط محلی و آزمون یکپارچه انجام شده است.
 
 نشانی: https://hosseinshaamani-creator.github.io/hplgame-webapp/
